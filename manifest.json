@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Email & Phone Scraper",
+  "version": "1.0",
+  "description": "Scrape emails and phone numbers from any website and export to CSV.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
