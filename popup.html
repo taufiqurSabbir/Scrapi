@@ -1,125 +1,446 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Scraper</title>
+    <title>Scrapi - Web Scraper</title>
     <meta charset="utf-8" />
     <style>
       :root {
-        --bg: #0f172a;        /* slate-900 */
-        --card: #111827;      /* gray-900 */
-        --text: #e5e7eb;      /* gray-200 */
-        --muted: #94a3b8;     /* slate-400 */
-        --accent: #3b82f6;    /* blue-500 */
-        --accent-2: #22c55e;  /* green-500 */
-        --danger: #ef4444;    /* red-500 */
-        --chip: #1f2937;      /* gray-800 */
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-dark: #059669;
+        --danger: #ef4444;
+        --danger-dark: #dc2626;
+        --warning: #f59e0b;
+        --warning-dark: #d97706;
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --bg-tertiary: #334155;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #475569;
+        --border-light: #64748b;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       }
-      * { box-sizing: border-box; }
-      body {
+
+      * {
+        box-sizing: border-box;
         margin: 0;
-        padding: 16px;
-        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
-        background: linear-gradient(135deg, #0b1020, #0f172a 40%, #0b1020);
-        color: var(--text);
-        width: 320px;
+        padding: 0;
       }
-      .card {
-        background: rgba(17,24,39,0.75);
-        backdrop-filter: blur(6px);
-        border: 1px solid rgba(148,163,184,0.2);
-        border-radius: 16px;
-        padding: 16px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        width: 380px;
+        min-height: 500px;
+        overflow-x: hidden;
       }
-      h2 {
-        margin: 0 0 12px 0;
-        font-size: 18px;
-        letter-spacing: 0.3px;
+
+      .container {
+        padding: 20px;
+        background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        min-height: 500px;
       }
-      p.small { margin: 0 0 12px 0; color: var(--muted); font-size: 12px; }
-      .row { display: flex; gap: 8px; }
-      .row.stretch > * { flex: 1; }
+
+      .header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 700;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      .main-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
       .btn {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        width: 100%;
-        padding: 10px 12px;
+        padding: 14px 16px;
         border: none;
-        border-radius: 10px;
-        cursor: pointer;
+        border-radius: 12px;
         font-weight: 600;
         font-size: 14px;
-        transition: transform 0.08s ease, opacity 0.2s ease, background 0.2s ease;
-        outline: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
       }
-      .btn:active { transform: translateY(1px); }
-      .btn-primary { background: var(--accent); color: white; }
-      .btn-success { background: var(--accent-2); color: white; }
-      .btn-danger  { background: var(--danger); color: white; }
-      .stats {
+
+      .btn:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn:hover:before {
+        left: 100%;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn-success {
+        background: var(--gradient-success);
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      }
+
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+      }
+
+      .btn-danger {
+        background: var(--gradient-danger);
+        color: white;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      }
+
+      .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+      }
+
+      .btn-warning {
+        background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+      }
+
+      .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+
+      .mode-toggle {
+        margin-bottom: 20px;
+      }
+
+      .mode-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 15px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .stats-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin: 12px 0;
+        gap: 12px;
+        margin-bottom: 20px;
       }
-      .stat {
-        background: var(--chip);
-        border: 1px solid rgba(148,163,184,0.15);
+
+      .stat-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 10px;
+        padding: 16px;
+        text-align: center;
+        transition: all 0.2s ease;
+      }
+
+      .stat-card:hover {
+        border-color: var(--border-light);
+        transform: translateY(-2px);
+      }
+
+      .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .progress-container {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .progress-container.active {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .progress-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .progress-percentage {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: var(--bg-tertiary);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--gradient);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+        width: 0%;
+      }
+
+      .progress-message {
+        font-size: 12px;
+        color: var(--text-muted);
         text-align: center;
       }
-      .stat .val { font-size: 16px; font-weight: 700; }
-      .stat .label { font-size: 11px; color: var(--muted); }
-      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-      .chip {
-        background: var(--chip);
-        border: 1px solid rgba(148,163,184,0.15);
-        padding: 4px 8px;
-        border-radius: 999px;
+
+      .sites-container {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+
+      .sites-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+      }
+
+      .sites-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .site-chip {
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 20px;
         font-size: 11px;
-        color: var(--muted);
+        color: var(--text-secondary);
         max-width: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      .footer { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
-      .status { font-size: 11px; color: var(--muted); }
+
+      .secondary-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .footer {
+        text-align: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .status {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      .status.error {
+        color: var(--danger);
+      }
+
+      .status.warning {
+        color: var(--warning);
+      }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+      }
+
+      /* Scrollbar styling */
+      .sites-container::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      .sites-container::-webkit-scrollbar-track {
+        background: var(--bg-tertiary);
+        border-radius: 2px;
+      }
+
+      .sites-container::-webkit-scrollbar-thumb {
+        background: var(--border-light);
+        border-radius: 2px;
+      }
+
+      .sites-container::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+      }
     </style>
   </head>
   <body>
-    <div class="card">
-      <h2>📩 Web Scraper</h2>
-      <p class="small">Collect emails & phone numbers across sites. Export when ready.</p>
-
-      <div class="row stretch">
-        <button id="scrapeBtn" class="btn btn-primary">Scrape This Page</button>
+    <div class="container">
+      <div class="header">
+        <div class="logo">🔍 Scrapi</div>
+        <div class="subtitle">Professional Web Scraper</div>
       </div>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="val" id="emailCount">0</div>
-          <div class="label">Emails</div>
+      <div class="main-actions">
+        <button id="scrapeBtn" class="btn btn-primary">
+          <span class="icon">🚀</span>
+          Scrape Page
+        </button>
+        <button id="nextBtn" class="btn btn-warning">
+          <span class="icon">➡️</span>
+          Next Page
+        </button>
+      </div>
+
+      <div class="mode-toggle">
+        <button id="continuousBtn" class="btn btn-success mode-btn">
+          <span class="icon">🔄</span>
+          Continuous Mode: OFF
+        </button>
+      </div>
+
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-header">
+          <div class="progress-label">Scraping Progress</div>
+          <div class="progress-percentage" id="progressPercentage">0%</div>
         </div>
-        <div class="stat">
-          <div class="val" id="phoneCount">0</div>
-          <div class="label">Phones</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-message" id="progressMessage">Ready to start...</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="emailCount">0</div>
+          <div class="stat-label">Emails</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="phoneCount">0</div>
+          <div class="stat-label">Phones</div>
         </div>
       </div>
 
-      <div class="chips" id="sites"></div>
+      <div class="sites-container" id="sitesContainer">
+        <div class="sites-title">Scraped Sites</div>
+        <div class="sites-list" id="sites"></div>
+      </div>
 
-      <div class="row stretch" style="margin-top:12px;">
-        <button id="downloadBtn" class="btn btn-success">Download CSV</button>
-        <button id="clearBtn" class="btn btn-danger">Clear</button>
-        <button id="stopBtn" class="btn btn-danger">Stop</button>
+      <div class="secondary-actions">
+        <button id="downloadBtn" class="btn btn-success">
+          <span class="icon">📥</span>
+          Download CSV
+        </button>
+        <button id="clearBtn" class="btn btn-danger">
+          <span class="icon">🗑️</span>
+          Clear Data
+        </button>
+      </div>
+
+      <div class="secondary-actions" style="margin-top: 8px;">
+        <button id="stopBtn" class="btn btn-danger">
+          <span class="icon">⏹️</span>
+          Stop Scraping
+        </button>
       </div>
 
       <div class="footer">
-        <span class="status" id="status">Ready</span>
+        <div class="status" id="status">Ready to scrape</div>
       </div>
     </div>
 

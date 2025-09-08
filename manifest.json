@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Email & Phone Scraper",
+  "name": "Scrapi",
   "version": "1.0",
   "description": "Scrape emails and phone numbers from any website and export to CSV.",
   "permissions": [
     "storage",
     "scripting",
     "activeTab",
-    "downloads"
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "action": {
     "default_popup": "popup.html"
